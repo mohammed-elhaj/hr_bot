@@ -4,7 +4,7 @@
 
 An Arabic-first HR assistant for employees and HR admins. Employees chat in Arabic or English: the agent answers policy questions from the company's own documents, checks vacation balances, files vacation requests and opens support tickets. Admins upload policy documents and review tickets from a dashboard.
 
-It is a full-stack app: a **LangChain structured-chat agent on Gemini** behind a **Flask API**, with a **React + TypeScript** frontend, packaged in **Docker** for Cloud Run.
+It is a full-stack app: a **LangChain structured-chat agent on Gemini** behind a **Flask API**, with a **React + TypeScript** frontend, packaged with **Docker** and Gunicorn.
 
 ## What the agent can do
 
@@ -56,7 +56,7 @@ Document ingestion splits PDF, DOCX and TXT files with separators that respect A
 - **Agent & RAG:** LangChain (structured-chat agent, `StructuredTool`), Gemini 2.0 Flash, OpenAI embeddings, ChromaDB
 - **Backend:** Python, Flask, pandas, Gunicorn
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Framer Motion
-- **Deployment:** Docker, Google Cloud Run
+- **Deployment:** Docker, Gunicorn (container listens on `$PORT`, as Cloud Run expects)
 - **Testing:** pytest, GitHub Actions
 
 ## Repository layout
