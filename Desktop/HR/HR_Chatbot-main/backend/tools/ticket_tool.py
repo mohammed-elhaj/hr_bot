@@ -45,8 +45,15 @@ class TicketTool:
     def create_ticket(self, employee_id: str, start_date: str, end_date: str, request_type: str, notes: str = "") -> Dict:
         """Create a new vacation request ticket."""
         try:
-            # No need for JSON parsing anymore
-            days_count = (datetime.strptime(start_date,'%Y-%m-%d') - datetime.strptime(end_date, '%Y-%m-%d')).days + 1
+            start = datetime.strptime(start_date, '%Y-%m-%d')
+            end = datetime.strptime(end_date, '%Y-%m-%d')
+            if end < start:
+                return {
+                    "error": "تاريخ نهاية الإجازة يسبق تاريخ بدايتها",
+                    "status": "error"
+                }
+            # Inclusive count: a one-day leave (start == end) is 1 day
+            days_count = (end - start).days + 1
 
             new_ticket = {
                 'ticket_id': self._generate_ticket_id(),
@@ -93,6 +100,10 @@ class TicketTool:
                     "status": "not_found"
                 }
             
+            # Empty columns load as float NaN; make them hold text before writing
+            for col in ('status', 'manager_id', 'response_date', 'notes'):
+                df[col] = df[col].astype(object)
+
             # Update ticket
             df.loc[mask, 'status'] = status
             df.loc[mask, 'manager_id'] = manager_id

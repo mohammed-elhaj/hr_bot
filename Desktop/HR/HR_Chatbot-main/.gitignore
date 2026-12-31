@@ -78,3 +78,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Test cache
+.pytest_cache/
